@@ -1,0 +1,63 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return signedIn() &&
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid));
+    }
+
+    function isParentOf(studentId) {
+      return signedIn() &&
+        exists(/databases/$(database)/documents/parents/$(request.auth.uid)) &&
+        studentId in get(/databases/$(database)/documents/parents/$(request.auth.uid)).data.childIds;
+    }
+
+    match /students/{studentId} {
+      allow read: if signedIn() && (request.auth.uid == studentId || isParentOf(studentId) || isAdmin());
+      allow write: if isAdmin() || (signedIn() && request.auth.uid == studentId);
+    }
+
+    match /parents/{parentId} {
+      allow read: if signedIn() && (request.auth.uid == parentId || isAdmin());
+      allow write: if isAdmin() || request.auth.uid == parentId;
+    }
+
+    match /admins/{adminId} {
+      allow read: if signedIn();
+      allow write: if isAdmin();
+    }
+
+    match /chapters/{chapterId} {
+      allow read: if signedIn();
+      allow write: if isAdmin();
+    }
+
+    match /questions/{questionId} {
+      allow read: if signedIn();
+      allow write: if isAdmin();
+    }
+
+    match /attempts/{attemptId} {
+      allow create: if signedIn() && request.resource.data.studentId == request.auth.uid;
+      allow read: if signedIn() && (
+        resource.data.studentId == request.auth.uid ||
+        isParentOf(resource.data.studentId) ||
+        isAdmin()
+      );
+      allow update, delete: if isAdmin();
+    }
+
+    match /reports/{reportId} {
+      allow read: if signedIn() && (
+        resource.data.studentId == request.auth.uid ||
+        isParentOf(resource.data.studentId) ||
+        isAdmin()
+      );
+      allow write: if signedIn();
+    }
+  }
+}
