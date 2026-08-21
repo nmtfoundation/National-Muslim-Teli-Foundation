@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Join the Samaj | National Muslim Teli Foundation</title>
+  <meta name="description" content="Become a member, volunteer or district coordinator of the National Muslim Teli Foundation.">
+  <link rel="icon" href="assets/images/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Noto+Sans+Devanagari:wght@500;700&family=Noto+Serif+Devanagari:wght@700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <div class="topbar">
+    <div class="topbar-inner"><span>समाज से जुड़ें</span><span>Membership</span></div>
+  </div>
+  <header class="site-header">
+    <div class="nav-inner">
+      <a class="brand" href="index.html">
+        <img src="assets/images/nmtf-logo.png" alt="NMTF emblem">
+        <span class="brand-name">National Muslim Teli Foundation<small>राष्ट्रीय मुस्लिम तेली फाउंडेशन</small></span>
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false">Menu</button>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="index.html">Home</a>
+        <a href="about.html">Samaj / About</a>
+        <a href="programs.html">Programs</a>
+        <a href="gallery.html">Samaj Photos</a>
+        <a href="membership.html" aria-current="page">Join</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="section">
+    <div class="wrap grid-2">
+      <div>
+        <span class="hi">सदस्यता</span>
+        <h1>Ek form — poora desh</h1>
+        <p>अपना नाम, शहर और रुचि लिखें। फॉर्म आपके ईमेल ऐप में खुल जाएगा और सीधे फाउंडेशन को भेजा जा सकता है।</p>
+        <p class="notice">स्वयंसेवक, ज़िला संयोजक और कार्यक्रम फ़ोटो — तीनों का स्वागत है।</p>
+      </div>
+      <form class="card form" id="join-form">
+        <label>पूरा नाम / Full name<input name="name" required></label>
+        <label>शहर / ज़िला<input name="city" required></label>
+        <label>मोबाइल<input name="phone" type="tel"></label>
+        <label>रुचि
+          <select name="interest">
+            <option>सदस्य / Member</option>
+            <option>स्वयंसेवक / Volunteer</option>
+            <option>ज़िला संयोजक / District coordinator</option>
+            <option>कार्यक्रम फ़ोटो भेजना</option>
+          </select>
+        </label>
+        <label>संदेश<textarea name="message" rows="4" placeholder="अपने समाज या कार्यक्रम के बारे में लिखें"></textarea></label>
+        <button class="btn btn-gold" type="submit">ईमेल भेजें</button>
+      </form>
+    </div>
+  </main>
+
+  <footer>
+    <div class="footer-inner tiny">© <span id="year"></span> National Muslim Teli Foundation · <a href="index.html">Home</a></div>
+  </footer>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
